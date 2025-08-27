@@ -19,7 +19,6 @@ def update_data():
         ram = psutil.virtual_memory().percent
 
         elapsed_time = round(time.time() - start_time, 1)
-
         cpu_usage.append(cpu)
         ram_usage.append(ram)
         time_points.append(elapsed_time)
@@ -31,30 +30,29 @@ def update_data():
             time_points.pop(0)
 
         update_graph()
-        update_labels(cpu, ram)
+        update_labels(cpu,ram)
 
 def update_graph():
     """Redraw the graphs with new data"""
     ax1.clear()
     ax2.clear()
 
-    ax1.plot(time_points, cpu_usage, color="blue", marker="o")
+    ax1.plot(time_points,cpu_usage,  color="blue",marker="o")
     ax1.set_title("CPU Usage (%)")
-    ax1.set_ylim(0, 100)
-    ax2.plot(time_points, ram_usage, color="green", marker="o")
+    ax1.set_ylim(0,100)
+    ax2.plot(time_points, ram_usage,color="green", marker="o")
     ax2.set_title("RAM Usage (%)")
     ax2.set_ylim(0, 100)
 
     canvas.draw()
-
 def update_labels(cpu, ram):
     """Update text labels for instant values"""
-    cpu_label.config(text=f"CPU: {cpu}%")
-    ram_label.config(text=f"RAM: {ram}%")
+    cpu_label.config(text=f"CPU: {CPU}%")
+    ram_label.config(text=f"RAM: {RAM}%")
 
 # GUI Setup
 root = tk.Tk()
-root.title("📊 System Resource Monitor")
+root.title("System Resource Monitor")
 root.geometry("700x600")
 
 title = tk.Label(root, text="System Resource Monitor", font=("Arial", 16, "bold"))
@@ -79,3 +77,4 @@ thread = threading.Thread(target=update_data, daemon=True)
 thread.start()
 
 root.mainloop()
+
